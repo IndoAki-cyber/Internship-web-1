@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Durwank Mhatre — personal profile card.">
+  <title>Durwank Mhatre | Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="light-theme">
+  <main class="page-shell">
+    <!-- The same profile images are reused here as blurred backgrounds. -->
+    <div class="background-layer background-light" aria-hidden="true"></div>
+    <div class="background-layer background-dark" aria-hidden="true"></div>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
+    <div class="layout">
+      <section class="profile-card" aria-label="Durwank Mhatre profile">
+        <div class="card-glow"></div>
+
+        <div class="profile-main">
+          <div class="avatar-ring">
+            <img
+              id="profilePicture"
+              class="profile-picture"
+              src="profile-light.jpg"
+              alt="Durwank Mhatre profile picture"
+            >
+          </div>
+
+          <p class="availability">
+            <span class="availability-dot"></span>
+            Available for projects
+          </p>
+
+          <h1>Durwank Mhatre</h1>
+
+          <p class="intro">
+            Creativity is what I thrive for.... Everything is possible
+            when Imagination exists...
+          </p>
+
+          <!-- Replace the email address below with your own. -->
+          <a class="contact-link" href="mailto:your-email@example.com">
+            <span aria-hidden="true">✉</span>
+            Get in Touch
+          </a>
+        </div>
+
+        <nav class="social-links" aria-label="Social links">
+          <!-- Replace each # with your actual profile or website URL. -->
+          <a class="social-link" href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer"
+             aria-label="Music profile" title="Add your music link">♫</a>
+          <a class="social-link" href="https://www.instagram.com/crystoxen/?hl=en" target="_blank" rel="noopener noreferrer"
+             aria-label="Instagram" title="Add your Instagram link">◎</a>
+          <a class="social-link social-x" href="https://x.com/home?lang=en" target="_blank" rel="noopener noreferrer"
+             aria-label="X profile" title="Add your X link">𝕏</a>
+          <a class="social-link web-link" href="https://hexavora-pi.vercel.app/" target="_blank" rel="noopener noreferrer"
+             aria-label="Website" title="Add your website link">⌘</a>
+        </nav>
+      </section>
+
+      <button
+        class="theme-switch"
+        id="themeSwitch"
+        type="button"
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+      >
+        <span class="switch-arrow" id="switchArrow" aria-hidden="true">→</span>
+        <span class="switch-label" id="switchLabel">Dark Mode</span>
+      </button>
+    </div>
+  </main>
+</body>
+</html>

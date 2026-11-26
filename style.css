@@ -1,0 +1,498 @@
+/* ------------------------------
+   LIQUID GLASS PROFILE CARD
+   Edit the variables below to tune
+   the colors of each theme.
+--------------------------------- */
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+
+  --page-base: #d9c9c1;
+  --text-main: #29313d;
+  --text-muted: #68717d;
+  --glass: rgba(255, 255, 255, 0.32);
+  --glass-border: rgba(255, 255, 255, 0.58);
+  --glass-highlight: rgba(255, 255, 255, 0.42);
+  --icon-bg: rgba(255, 255, 255, 0.30);
+  --button-bg: rgba(255, 255, 255, 0.62);
+  --button-text: #28303b;
+  --card-shadow: 0 28px 80px rgba(46, 34, 47, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text-main);
+  background: var(--page-base);
+  transition: color 650ms ease, background-color 650ms ease;
+}
+
+body.dark-theme {
+  color-scheme: dark;
+  --page-base: #171522;
+  --text-main: #f4f1fa;
+  --text-muted: #c0bacb;
+  --glass: rgba(28, 25, 43, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.20);
+  --glass-highlight: rgba(255, 255, 255, 0.13);
+  --icon-bg: rgba(255, 255, 255, 0.10);
+  --button-bg: rgba(255, 255, 255, 0.82);
+  --button-text: #252334;
+  --card-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page-shell {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  overflow: hidden;
+  padding: 48px 24px;
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(255, 225, 178, .78), transparent 35%),
+    radial-gradient(ellipse at 86% 22%, rgba(125, 92, 137, .60), transparent 38%),
+    radial-gradient(ellipse at 18% 90%, rgba(255, 218, 106, .72), transparent 34%),
+    radial-gradient(ellipse at 80% 86%, rgba(126, 91, 132, .54), transparent 40%),
+    linear-gradient(135deg, #a99b91, #776b79 52%, #c5a8a0);
+  transition: background 700ms ease;
+}
+
+.dark-theme .page-shell {
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(86, 64, 116, .60), transparent 35%),
+    radial-gradient(ellipse at 86% 22%, rgba(39, 67, 108, .58), transparent 38%),
+    radial-gradient(ellipse at 18% 90%, rgba(116, 75, 121, .42), transparent 34%),
+    radial-gradient(ellipse at 80% 86%, rgba(42, 49, 91, .68), transparent 40%),
+    linear-gradient(135deg, #171522, #292438 52%, #151a2b);
+}
+
+.ambient {
+  position: absolute;
+  z-index: -1;
+  width: 42vw;
+  height: 42vw;
+  min-width: 300px;
+  min-height: 300px;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: .45;
+  pointer-events: none;
+  transition: opacity 700ms ease, transform 900ms ease;
+}
+
+.ambient-one {
+  top: -18%;
+  left: -12%;
+  background: #ffe1a5;
+}
+
+.ambient-two {
+  right: -15%;
+  top: 18%;
+  background: #9875a9;
+}
+
+.ambient-three {
+  bottom: -30%;
+  left: 25%;
+  background: #e9c66c;
+}
+
+.dark-theme .ambient-one { background: #5b4380; }
+.dark-theme .ambient-two { background: #354d83; }
+.dark-theme .ambient-three { background: #68466f; }
+
+.layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: min(100%, 780px);
+}
+
+.profile-card {
+  position: relative;
+  width: min(100%, 440px);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+  background: var(--glass);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(30px) saturate(155%);
+  backdrop-filter: blur(30px) saturate(155%);
+  transition: background 650ms ease, border-color 650ms ease,
+              box-shadow 650ms ease, color 650ms ease;
+}
+
+.card-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(140deg, rgba(255,255,255,.20), transparent 42%, rgba(255,255,255,.08));
+  pointer-events: none;
+}
+
+.profile-main {
+  padding: 38px 36px 32px;
+  text-align: center;
+}
+
+.avatar-ring {
+  width: 126px;
+  height: 126px;
+  margin: 0 auto 22px;
+  padding: 4px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  background: linear-gradient(140deg, #fff0d9, #db947e, #8c83b7);
+  box-shadow: 0 8px 28px rgba(33, 26, 45, .20);
+}
+
+.profile-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: rgba(255,255,255,.2);
+  transition: opacity 220ms ease, transform 500ms ease;
+}
+
+.profile-picture.changing {
+  opacity: .12;
+  transform: scale(.88);
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.availability-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #8cdda0;
+  box-shadow: 0 0 14px rgba(110, 224, 142, .55);
+}
+
+h1 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: clamp(27px, 5vw, 34px);
+  font-weight: 750;
+  letter-spacing: -.8px;
+}
+
+.intro {
+  max-width: 350px;
+  margin: 20px auto 30px;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 0 26px;
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 999px;
+  background: var(--button-bg);
+  color: var(--button-text);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(35, 29, 45, .08);
+  transition: transform 200ms ease, box-shadow 200ms ease,
+              background 650ms ease;
+}
+
+.contact-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(35, 29, 45, .16);
+}
+
+.contact-link span {
+  font-size: 18px;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 19px 18px 23px;
+  border-top: 1px solid var(--glass-border);
+  background: rgba(255,255,255,.14);
+  transition: background 650ms ease, border-color 650ms ease;
+}
+
+.dark-theme .social-links {
+  background: rgba(0,0,0,.12);
+}
+
+.social-link {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.20);
+  border-radius: 50%;
+  background: var(--icon-bg);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 700;
+  transition: transform 200ms ease, background 650ms ease,
+              color 650ms ease;
+}
+
+.social-link:hover {
+  transform: translateY(-4px);
+  background: var(--glass-highlight);
+}
+
+.social-x {
+  font-size: 19px;
+}
+
+.web-link {
+  color: #39b9ee;
+  font-size: 22px;
+}
+
+/* One arrow control sits beside the card. */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.theme-switch:hover {
+  transform: translateX(4px);
+}
+
+.switch-arrow {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  font-size: 25px;
+  transition: transform 450ms ease, background 650ms ease;
+}
+
+.theme-switch:hover .switch-arrow {
+  transform: translateX(3px);
+}
+
+.theme-switch:focus-visible,
+.contact-link:focus-visible,
+.social-link:focus-visible {
+  outline: 3px solid #8b9cff;
+  outline-offset: 4px;
+}
+
+/* Left-to-right theme wipe layer. */
+.theme-wipe {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+}
+
+.theme-wipe.to-dark {
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(86,64,116,.60), transparent 35%),
+    radial-gradient(ellipse at 86% 22%, rgba(39,67,108,.58), transparent 38%),
+    linear-gradient(135deg, #171522, #292438 52%, #151a2b);
+}
+
+.theme-wipe.to-light {
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(255,225,178,.78), transparent 35%),
+    radial-gradient(ellipse at 86% 22%, rgba(125,92,137,.60), transparent 38%),
+    linear-gradient(135deg, #a99b91, #776b79 52%, #c5a8a0);
+}
+
+.theme-wipe.animate {
+  animation: leftToRightWipe 850ms cubic-bezier(.76, 0, .24, 1) forwards;
+}
+
+@keyframes leftToRightWipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@media (max-width: 650px) {
+  .page-shell {
+    padding: 34px 18px;
+  }
+
+  .layout {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .profile-card {
+    width: min(100%, 440px);
+  }
+
+  .theme-switch {
+    align-self: center;
+    min-height: 48px;
+  }
+
+  .switch-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .profile-main {
+    padding: 32px 24px 28px;
+  }
+
+  .intro {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* -----------------------------------------
+   BACKGROUND IMAGE CROSSFADE — BEHIND CARD
+   The two blurred images stay in the back.
+   Their opacity crossfades when the theme changes.
+------------------------------------------ */
+
+.page-shell {
+  background: #a99b91;
+}
+
+.dark-theme .page-shell {
+  background: #171522;
+}
+
+.background-layer {
+  position: absolute;
+  z-index: 0;
+  inset: -34px;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(28px) saturate(145%);
+  transform: scale(1.09);
+  opacity: 0;
+  transition: opacity 1250ms cubic-bezier(.22, .61, .36, 1),
+              transform 1800ms ease;
+  will-change: opacity, transform;
+}
+
+.background-light {
+  background-image: url("profile-light.jpg");
+  opacity: 1;
+}
+
+.background-dark {
+  background-image: url("profile-dark.jpg");
+  opacity: 0;
+}
+
+.dark-theme .background-light {
+  opacity: 0;
+  transform: scale(1.13);
+}
+
+.dark-theme .background-dark {
+  opacity: 1;
+  transform: scale(1.09);
+}
+
+/* Ambient color blooms also remain behind the content. */
+.ambient {
+  z-index: 1;
+  opacity: .25;
+  mix-blend-mode: screen;
+}
+
+.layout {
+  position: relative;
+  z-index: 2;
+}
+
+/* Make the card a little more glass-like while preserving readability. */
+.profile-card {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(34px) saturate(165%);
+  backdrop-filter: blur(34px) saturate(165%);
+  box-shadow:
+    var(--card-shadow),
+    inset 0 1px 0 rgba(255,255,255,.48),
+    inset 0 -1px 0 rgba(255,255,255,.10);
+}
+
+body.dark-theme .profile-card {
+  box-shadow:
+    var(--card-shadow),
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 -1px 0 rgba(255,255,255,.06);
+}
+
+.switch-arrow {
+  transition: transform 520ms cubic-bezier(.2,.8,.2,1),
+              background 650ms ease;
+}
+
+.theme-switch:hover .switch-arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-layer,
+  .switch-arrow {
+    transition-duration: .01ms !important;
+  }
+}
